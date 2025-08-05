@@ -1,0 +1,39 @@
+import React from "react";
+
+export default function StepQuestionnaire({ formData, setFormData }) {
+  return (
+    <div>
+      <h2 className="text-xl font-semibold mb-4">Fragebogen</h2>
+      <div className="mb-3">
+        <label className="block mb-1">Vertragsdatum</label>
+        <input
+          type="date"
+          value={formData.contractDate}
+          onChange={(e) => setFormData({ ...formData, contractDate: e.target.value })}
+          className="border p-2 rounded w-full"
+        />
+      </div>
+      <div className="mb-3">
+        <label className="block mb-1">Haben Sie widerrufen?</label>
+        <select
+          value={formData.revoked}
+          onChange={(e) => setFormData({ ...formData, revoked: e.target.value })}
+          className="border p-2 rounded w-full"
+        >
+          <option value="">Bitte auswählen</option>
+          <option value="ja">Ja</option>
+          <option value="nein">Nein</option>
+        </select>
+      </div>
+      <div className="mb-3">
+        <label className="block mb-1">Vertragsart</label>
+        <input
+          type="text"
+          value={formData.contractType}
+          onChange={(e) => setFormData({ ...formData, contractType: e.target.value })}
+          className="border p-2 rounded w-full"
+        />
+      </div>
+    </div>
+  );
+}
